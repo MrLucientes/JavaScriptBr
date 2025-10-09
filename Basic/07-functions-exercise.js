@@ -54,10 +54,17 @@ muestra.forEach((value) => console.log(value))
 */
 
 // 5. Crea una función que reciba un número y devuelva true si es primo, y false en caso contrario
-function fun5(a = 0) {
-    a % 2 == 0 ? console.log(`El numero ${a} es par`) : console.log(`El numero ${a} es primo`)
+function fun5(n) {
+    if (n < 2) return false; // 0 y 1 no son primos
+    for (let i = 2; i < n; i++) {
+        if (n % i == 0) {
+            return false; // encontramos un divisor
+        }
+    }
+    return true; // no se encontró ningún divisor
 }
-fun5(5)
+// Ejemplos
+console.log(fun5(5))
 // 6. Crea una función que reciba dos arrays y devuelva un nuevo array que contenga los elementos comunes entre ambos
 /*function fun6(ar1 = [], ar2 = []){
     let arComun = []
